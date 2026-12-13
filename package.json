@@ -1,0 +1,14 @@
+{
+  "name": "testing-workshop-7",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ПР7: автотесты корзины OWASP Juice Shop (команда 4)",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}
