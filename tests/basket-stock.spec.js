@@ -2,8 +2,8 @@ const { test, expect } = require('@playwright/test');
 
 // JS-TC-01 (негативный): количество выше допустимого для Melon Bike.
 // Тест фиксирует поведение локальной версии Juice Shop: лимит 1 штука на товар.
-// На публичном стенде (juiceshop.akto.io) при метке «Only 3 left» корзина принимала 5 штук —
-// расхождение описано в README и docs/test-cases.md.
+// В карточке при этом стоит метка «Only 3 left» — это наблюдение описано в README и docs/test-cases.md.
+// Ожидаемым считаем локальное поведение (решение команды).
 
 test('JS-TC-01: Melon Bike нельзя добавить сверх допустимого количества', async ({ page }) => {
   await page.goto('/#/search?q=bicycle');
@@ -24,6 +24,7 @@ test('JS-TC-01: Melon Bike нельзя добавить сверх допуст
   await melonAdd.click();
 
   await page.getByRole('button', { name: 'Show the shopping cart' }).click();
+  const bikeRow = page.getByRole('row').filter({ hasText: 'Melon Bike' });
+  await expect(bikeRow.getByRole('cell', { name: '1', exact: true })).toBeVisible();
   await expect(page.getByText(/Total Price:\s*2999/)).toBeVisible();
-  await expect(page.locator('app-purchase-basket')).toContainText('Melon Bike');
 });
